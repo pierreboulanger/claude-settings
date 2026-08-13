@@ -99,6 +99,8 @@ Before drafting anything — before even deciding what's worth keeping — read 
 - If the target is a standalone file (`tools.md`, `business.md`, `product-playbooks.md`, `health.md`), read that file in full.
 - This applies to every domain, not just investments. If a domain later grows into a folder with several files (e.g. health splits into diet.md / labs.md / protocols.md), read all of them the same way — the rule is "read the destination area," not "read portfolio-manager specifically."
 
+**Verify what you lean on — the record can be wrong.** Reading the destination tells you what's on record, not what's true. Before the synthesis rests on a specific KB fact — a ticker's index or ISIN, a product's TER or structure, a figure attributed to an outside body — **check that fact rather than inherit it.** Bounded deliberately: only facts the entry actually depends on, not a blanket audit of the file. This rule exists because it has already failed twice in one session — an equity sleeve described against the wrong index since inception, and a central-bank statistic the issuing body had since revised 4x. Both were found by accident. If a check contradicts the file, correct the file in place as part of the ingest and log it; never write a new entry on top of a fact you've just discovered is wrong.
+
 The point: you can't tell Pierre what a new resource means for him without knowing what he already has on record. Skipping this is how ingestion produces a generic "Relevance: touches SPYI" line instead of one that cites his actual €431k cash position, or a health entry that misses that the new supplement contradicts a contraindication already logged.
 
 ## 4. Synthesize
@@ -148,6 +150,8 @@ Read the target file before drafting, if you haven't already in §3, and mirror 
 ```
 
 Keep this entry terse regardless of how long the §4-5 discussion ran — the file entry is the archival record, not a transcript of the conversation. Use the destination file's own existing tag convention here (e.g. `resources-finance.md`'s [Explicit]/[Likely]/[Unverified]), which may differ from the [Certain]/[Likely]/[Guessing] used in the chat synthesis — that's expected, not a bug: chat uses Pierre's global vocabulary, the file uses whatever convention its existing entries already established.
+
+**Split `[Certain]` when tagging a fact** (KB convention, `kb-system.md` § Decisions 2026-08-13): `[Certain — structural]` for things that don't decay (historical record, legal mechanism, arithmetic, product structure) vs. `[Certain — as reported YYYY-MM-DD, <body>]` for a statistic from an organisation that issues revisions (WGC, CBO, Fed/FRED, TIC, index providers). The second form carries its own re-check trigger; a bare `[Certain]` on a revisable statistic is what let a stale figure sit in the KB for a month as the stated basis of a portfolio thesis.
 
 Whatever the shape, every entry ends with a source + absolute date line (today's real date, never "today"). If the resource contradicts or updates an existing entry, draft an in-place update to that entry and state explicitly what changes — never leave two conflicting entries in the file.
 
