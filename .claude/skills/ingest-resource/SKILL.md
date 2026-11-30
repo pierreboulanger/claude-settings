@@ -167,5 +167,5 @@ Ask with AskUserQuestion — options like "Write it", "Different file", "Trim it
 
 - **On Mac:** tell Pierre the entry landed in the file — the `kb-autosync.sh` Stop hook commits and pushes it to `origin/main` automatically as soon as the current response ends (Stop hooks fire after every completed response, not at session end) and reports what it did in the transcript; no manual git step needed.
 - **On Cloud:** `git add`/`commit`/`push origin main` yourself, right after writing. See §0's Cloud flow for the full mechanics (push straight to `main`, keep the branch ref in sync, what to do if the push is rejected, and the Stop hook's actual behavior) — followed here rather than repeated, so there's one source of truth instead of two that can drift out of sync.
-
+On Mac, before reading knowledge/index.md, run git -C ~/.claude/knowledge pull --ff-only. If it fails (diverged, uncommitted changes, no network), stop and report the error. Don’t ingest against a stale copy. A pull is the only write allowed before approval, and it changes local state only.
 On mobile, there is no write step — see the mobile flow in §0 instead.
